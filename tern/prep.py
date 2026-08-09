@@ -9,8 +9,9 @@ Environment prep before analysis and cleanup after
 
 import logging
 import os
-import pkg_resources
 import shutil
+
+from importlib.resources import files
 
 from tern.utils import constants
 from tern.utils import general
@@ -34,7 +35,7 @@ def setup(working_dir=None):
     # load the cache
     cache.load()
     # required to run in a container natively on Windows
-    fs_hash_path = pkg_resources.resource_filename("tern", "tools/fs_hash.sh")
+    fs_hash_path = str(files("tern") / "tools" / "fs_hash.sh")
     rootfs.root_command(["chmod", "+x", fs_hash_path])
 
 

@@ -11,21 +11,19 @@ import logging
 import os
 import yaml
 import copy
-import pkg_resources
+
+from importlib.resources import files
 
 from tern.utils import constants
 from tern.report import errors
 
 
 # base image command library
-base_file = pkg_resources.resource_filename(
-    'tern', 'analyze/default/command_lib/base.yml')
+base_file = str(files('tern') / 'analyze' / 'default' / 'command_lib' / 'base.yml')
 # general snippets in command library
-snippet_file = pkg_resources.resource_filename(
-    'tern', 'analyze/default/command_lib/snippets.yml')
+snippet_file = str(files('tern') / 'analyze' / 'default' / 'command_lib' / 'snippets.yml')
 # common information
-common_file = pkg_resources.resource_filename(
-    'tern', 'analyze/default/command_lib/common.yml')
+common_file = str(files('tern') / 'analyze' / 'default' / 'command_lib' / 'common.yml')
 
 # command library
 command_lib = {'common': {}, 'base': {}, 'snippets': {}}
